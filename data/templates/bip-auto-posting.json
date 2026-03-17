@@ -1,0 +1,31 @@
+{
+  "id": "bip-auto-posting",
+  "name": { "ja": "BIP自動投稿（X）", "en": "Auto BIP Posting (X)" },
+  "description": { "ja": "開発過程をXに自動投稿する。画像生成 + 投稿を一括実行", "en": "Auto-post building progress to X with image generation" },
+  "category": "marketing",
+  "nodes": [
+    {
+      "id": "generate-content",
+      "label": "投稿内容を生成",
+      "type": "ai",
+      "prompt": "以下のルールに従ってX（Twitter）のBIP投稿を1つ作成してください。\n\n【投稿タイプ】: BIP / INFO / THOUGHT / QUESTION からランダムに選択\n【トピック】: 現在開発中のプロダクトの最新の進捗\n\nルール:\n- 280文字以内（日本語）\n- 質問で終わる\n- ハッシュタグ0〜2個\n- 宣伝臭ゼロ\n- カジュアルな口調\n- 画像4枚分の説明も添えて（OGP風カードの内容案）\n\n出力形式:\nTWEET: (投稿テキスト)\nIMAGE_1: (1枚目の画像の内容)\nIMAGE_2: (2枚目の画像の内容)\nIMAGE_3: (3枚目の画像の内容)\nIMAGE_4: (4枚目の画像の内容)",
+      "skillIds": ["bip-posting", "x-strategy"]
+    },
+    {
+      "id": "generate-image",
+      "label": "画像を生成",
+      "type": "http",
+      "prompt": "POST http://localhost:3000/api/screenshot\nContent-Type: application/json\n\n{\"html\": \"<div style='width:390px;height:844px;background:#0a0a12;color:#22d3ee;display:flex;align-items:center;justify-content:center;font-size:24px;padding:40px;font-family:system-ui'>{{prev}}</div>\"}"
+    },
+    {
+      "id": "post-to-x",
+      "label": "Xに投稿",
+      "type": "http",
+      "prompt": "POST http://localhost:3000/api/twitter\nContent-Type: application/json\n\n{\"text\": \"{{node:generate-content}}\", \"imagePath\": \"{{prev}}\"}"
+    }
+  ],
+  "edges": [
+    { "from": "generate-content", "to": "generate-image" },
+    { "from": "generate-image", "to": "post-to-x" }
+  ]
+}

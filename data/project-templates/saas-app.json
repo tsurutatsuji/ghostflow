@@ -1,0 +1,401 @@
+{
+  "id": "saas-app",
+  "name": {
+    "ja": "SaaSアプリ",
+    "en": "SaaS App"
+  },
+  "description": {
+    "ja": "Next.js + Stripe + 認証つきのSaaSアプリを作る",
+    "en": "Build a SaaS app with Next.js + Stripe + Auth"
+  },
+  "category": "web",
+  "techStack": "Next.js + Tailwind + Stripe + NextAuth",
+  "icon": "rocket",
+  "phases": [
+    {
+      "id": "problem-discovery",
+      "name": {
+        "ja": "問題発見",
+        "en": "Problem Discovery"
+      },
+      "description": {
+        "ja": "ターゲットの痛み・ニーズ・トレンドを調査し、解決すべき問題を発見する。",
+        "en": "Research target pain points, needs, and trends to discover problems worth solving."
+      },
+      "methodology": "Eric Ries 'The Lean Startup' + Rob Fitzpatrick 'The Mom Test'",
+      "methodologyUrl": "https://theleanstartup.com/ | http://momtestbook.com/",
+      "methodologyReason": "100以上のスタートアップの失敗分析から、「作る前に問題を検証する」が最も成功率を上げると証明された。The Mom Testは「顧客の嘘を見抜く」唯一の体系的手法",
+      "status": "active",
+      "prompts": [
+        {
+          "description": "ターゲットの問題を発見する",
+          "prompt": "以下のプロダクトのターゲットの問題を発見してください。\n\n【プロダクト概要】：{説明}\n【想定ターゲット】：{ターゲット}\n\n以下の観点で調査してください（Lean Startup + The Mom Test の手法を適用）：\n1. ターゲットが抱える課題・痛み（解決したい問題）\n2. ターゲットの欲求・願望（こうなりたい、こうしたい）\n3. 市場トレンド・タイミング（なぜ今なのか）\n4. 既存の解決策とその不満点\n5. 「お金を払ってでも欲しい」レベルのニーズはどれか\n6. 競合製品との差別化ポイント\n7. 現在の世界情勢・トレンド・季節性がニーズに与える影響"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "ターゲットの痛みを洗い出した",
+            "en": "Listed target pain points"
+          },
+          "reason": {
+            "ja": "Mom Test (Rob Fitzpatrick): 「欲しい？」ではなく過去の行動から本当の痛みを抽出する",
+            "en": "Mom Test (Rob Fitzpatrick): Extract real pain from past behavior, not 'would you use this?'"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "既存の解決策とその不満を調査した",
+            "en": "Researched existing solutions and complaints"
+          },
+          "reason": {
+            "ja": "Customer Development (Steve Blank): 既存ソリューションへの不満 = スイッチングの機会",
+            "en": "Customer Development (Steve Blank): Dissatisfaction with existing solutions = switching opportunity"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "最も強い問題を特定した",
+            "en": "Identified the strongest problem"
+          },
+          "reason": {
+            "ja": "JTBD (Clayton Christensen): 「雇いたい仕事」を特定し、TAM/SAM/SOMで市場規模を判断",
+            "en": "JTBD (Clayton Christensen): Identify the 'job to be done' and estimate market size with TAM/SAM/SOM"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 問題発見（Eric Ries 'Lean Startup' + Rob Fitzpatrick 'The Mom Test'）\n- ターゲットの痛み・ニーズ・トレンドを調査してください\n- 既存の解決策とその不満点も洗い出してください\n- 「お金を払ってでも欲しい」レベルかどうか見極めてください\n- 現在のトレンド・世界情勢も考慮してください",
+      "skillIds": ["pain-research"]
+    },
+    {
+      "id": "problem-validation",
+      "name": {
+        "ja": "問題検証",
+        "en": "Problem Validation"
+      },
+      "description": {
+        "ja": "発見した問題が本物かどうか、SNSやコミュニティの反応で検証する。",
+        "en": "Validate the discovered problem through social media and community reactions."
+      },
+      "methodology": "Y Combinator 'Talk to users' + Steve Blank 'Customer Development'",
+      "methodologyUrl": "https://www.ycombinator.com/library | https://steveblank.com/",
+      "methodologyReason": "YC採択企業の共通点は「ユーザーと話した」こと。仮説を市場で検証するCustomer Developmentは、成功するスタートアップの必須プロセス",
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "問題の検証を行う",
+          "prompt": "以下の問題が本物かどうか検証してください。\n\n【発見した問題】：{前フェーズのメモを貼る}\n【ターゲット】：{ターゲット}\n\n以下の手法で検証してください（YC 'Talk to users' + Steve Blank 'Customer Development'）：\n1. SNS（X/Reddit）で同じ問題に言及している投稿を探す\n2. 同じ問題の検索ボリュームを確認する\n3. 競合製品のレビューで同じ不満が出ているか確認する\n4. 「この問題にお金を払う人がいるか」を客観的に判断する\n5. X投稿で問題提起し、反応を測定する\n\n最後に検証結果（validated / not validated）と理由を述べてください。"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "SNS/コミュニティで同じ問題の言及を確認した",
+            "en": "Confirmed problem mentions on social media"
+          },
+          "reason": {
+            "ja": "YC (Paul Graham): 「問題を解決してほしい人が実在するか」を市場で検証する。想像ではなく証拠が必要",
+            "en": "YC (Paul Graham): Verify that real people want this problem solved. Evidence, not assumptions."
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "問題の深刻度を評価した",
+            "en": "Evaluated problem severity"
+          },
+          "reason": {
+            "ja": "Steve Blank 'Customer Development': 痛みの深刻度が高いほどユーザーは既存の不便な方法を使い続けている（＝お金を払う余地がある）",
+            "en": "Steve Blank 'Customer Development': Higher severity = users tolerate worse solutions = willingness to pay"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "検証結果を判定した",
+            "en": "Made validation judgment"
+          },
+          "reason": {
+            "ja": "Lean Startup (Eric Ries): Build-Measure-Learnループの「Measure」段階。数値に基づく客観的判定",
+            "en": "Lean Startup (Eric Ries): 'Measure' phase of Build-Measure-Learn loop. Data-driven judgment."
+          },
+          "done": false
+        }
+      ],
+      "loopBackTo": "problem-discovery",
+      "validationResult": "pending",
+      "claudeMdSection": "## 現在のフェーズ: 問題検証（YC 'Talk to users' + Steve Blank 'Customer Development'）\n- 発見した問題が本物かどうかSNS・コミュニティで検証してください\n- 検証失敗の場合は問題発見に戻ります",
+      "skillIds": ["pain-research", "x-strategy"]
+    },
+    {
+      "id": "solution-design",
+      "name": {
+        "ja": "解決策設計",
+        "en": "Solution Design"
+      },
+      "description": {
+        "ja": "検証済みの問題に対する解決策を設計する。要件定義・技術設計・UI設計を統合。",
+        "en": "Design a solution for the validated problem. Integrate requirements, tech design, and UI."
+      },
+      "methodology": "Marty Cagan 'Inspired' — Product Discovery",
+      "methodologyUrl": "https://svpg.com/inspired/",
+      "methodologyReason": "シリコンバレーのトッププロダクトマネージャーが実践するProduct Discovery手法。検証済みの問題に対して、ユーザーが本当に欲しがる解決策を設計する",
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "解決策を設計する",
+          "prompt": "以下の検証済み問題に対する解決策を設計してください。\n\n【検証済み問題】：{前フェーズのメモを貼る}\n【ターゲット】：{ターゲット}\n\n以下をまとめてください（Marty Cagan 'Inspired' のProduct Discovery手法）：\n1. コア機能（MVP）の一覧\n2. 収益モデル（無料/有料プランの違い）\n3. ページ構成（URL + 何を表示するか）\n4. API設計（エンドポイント + メソッド + 概要）\n5. データベース設計（テーブル一覧）\n6. 技術スタック\n7. ワイヤーフレーム（主要画面の構成）"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "コア機能（MVP）を決めた",
+            "en": "Core features (MVP) defined"
+          },
+          "reason": {
+            "ja": "Marty Cagan 'Inspired': MVPは「最小限の機能で最大の学びを得る」ためのもの。全部入りは失敗の原因",
+            "en": "Marty Cagan 'Inspired': MVP is about maximum learning with minimum features"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "収益モデルを決めた",
+            "en": "Revenue model defined"
+          },
+          "reason": {
+            "ja": "Ash Maurya 'Running Lean': 「課金のタイミングと方法」を設計段階で決めないと、あとで無料ユーザーしか集まらない",
+            "en": "Ash Maurya 'Running Lean': Define pricing model early or you'll only attract free users"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "ページ構成・API・DB設計を決めた",
+            "en": "Page/API/DB design defined"
+          },
+          "reason": {
+            "ja": "技術設計はProduct Discoveryの成果物。設計なしの実装は手戻りの最大原因",
+            "en": "Technical design is a Product Discovery output. Building without design causes maximum rework"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "ワイヤーフレームを作成した",
+            "en": "Wireframes created"
+          },
+          "reason": {
+            "ja": "Marty Cagan: プロトタイプは最も安い検証手段。コードを書く前に画面で確認する",
+            "en": "Marty Cagan: Prototypes are the cheapest validation. Verify on screen before writing code"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 解決策設計（Marty Cagan 'Inspired'）\n- 検証済み問題に対する解決策を設計してください\n- MVP機能・収益モデル・技術設計を統合的に決めてください",
+      "skillIds": ["app-development", "workflow-design"]
+    },
+    {
+      "id": "solution-validation",
+      "name": {
+        "ja": "解決策検証",
+        "en": "Solution Validation"
+      },
+      "description": {
+        "ja": "モックアップ画像付きでX投稿し、解決策への需要を検証する。失敗なら問題発見に戻る。",
+        "en": "Post mockup images on X to validate demand for the solution. Loop back on failure."
+      },
+      "methodology": "Ash Maurya 'Running Lean' Smoke Test + Eric Ries MVP",
+      "methodologyUrl": "https://leanstack.com/",
+      "methodologyReason": "「作る前に売れるか確認する」Smoke Test。MVPの概念の原典であるEric Riesと、それを実践フレームワーク化したAsh Mauryaの手法",
+      "status": "locked",
+      "loopBackTo": "problem-discovery",
+      "validationResult": "pending",
+      "prompts": [
+        {
+          "description": "解決策の需要を検証する",
+          "prompt": "以下の解決策に需要があるか検証してください。\n\n【解決策】：（前フェーズのメモを貼る）\n【ターゲット】：{ターゲット}\n\n検証方法（Ash Maurya 'Running Lean' Smoke Test）：\n1. モックアップ画像を4枚生成（アプリ画面/機能ハイライト/競合比較/Before-After）\n2. 日本語 + 英語でX投稿（画像付き）\n3. 反応を測定（いいね・リプ・インプレッション）\n4. Go/No-Go基準で客観判定\n\n最後に pass / fail の判定と理由を述べてください。"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "モックアップ画像を4枚生成した",
+            "en": "Generated 4 mockup images"
+          },
+          "reason": {
+            "ja": "Smoke Test (Ash Maurya): コードを書く前に「売れるか」を確認する。モックアップは最小コストの検証手段",
+            "en": "Smoke Test (Ash Maurya): Verify 'will it sell' before writing code. Mockups are the cheapest validation."
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "X投稿で検証した（日英両方）",
+            "en": "Validated via X posts (ja + en)"
+          },
+          "reason": {
+            "ja": "Eric Ries MVP: 最小限のプロダクト（この場合はモックアップ）で市場の反応を測定する",
+            "en": "Eric Ries MVP: Measure market reaction with minimum viable product (mockups in this case)"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "pass/fail を決定した",
+            "en": "Pass/fail decided"
+          },
+          "reason": {
+            "ja": "Lean Startup: 「ピボットか続行か」を数値で判断する。感覚ではなくデータで決める",
+            "en": "Lean Startup: Decide 'pivot or persevere' with data, not gut feeling"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 解決策検証（Ash Maurya 'Running Lean' + Eric Ries MVP）\n- モックアップ画像4枚付きでX投稿して需要を検証してください\n- 需要なし（fail）の場合は問題発見に戻ります",
+      "skillIds": ["demand-validation", "x-strategy", "bip-posting"]
+    },
+    {
+      "id": "build",
+      "name": {
+        "ja": "実装",
+        "en": "Build"
+      },
+      "description": {
+        "ja": "UI・API・認証・決済を含む全機能を実装する。",
+        "en": "Implement all features including UI, API, auth, and payments."
+      },
+      "methodology": "検証済みの設計をイテレーティブに実装",
+      "methodologyUrl": "",
+      "methodologyReason": "前フェーズで問題・解決策・需要がすべて検証済み。ここで初めてコードを書く。検証なしの実装は最大のリスク",
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "全機能を実装する",
+          "prompt": "以下のアプリを実装してください。\n\n【設計】：（前フェーズのメモを貼る）\n\n以下を実装してください：\n1. UIコンポーネント（Tailwind CSS、レスポンシブ対応）\n2. API実装（エラーハンドリング、バリデーション付き）\n3. 認証（NextAuth）\n4. 決済（Stripe連携）\n5. フロントとバックエンドの接続\n\nイテレーティブに小さく作って確認しながら進めてください。"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "UIコンポーネントを作成した",
+            "en": "UI components created"
+          },
+          "reason": {
+            "ja": "イテレーティブ開発: まずUIを作り、ユーザー体験を確認してからバックエンドを接続する",
+            "en": "Iterative development: Build UI first, verify UX, then connect backend"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "APIを実装した",
+            "en": "APIs implemented"
+          },
+          "reason": {
+            "ja": "API設計は解決策設計フェーズで確定済み。設計通りに実装する",
+            "en": "API design was finalized in solution design phase. Implement per design."
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "認証・決済を実装した",
+            "en": "Auth & payments implemented"
+          },
+          "reason": {
+            "ja": "収益モデルは設計フェーズで確定済み。課金機能なしではマネタイズできない",
+            "en": "Revenue model finalized in design phase. No payments = no monetization."
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "フロントとバックエンドが繋がった",
+            "en": "Frontend connected to backend"
+          },
+          "reason": {
+            "ja": "End-to-End統合は実装フェーズの最終確認。部品ごとの動作確認では不十分",
+            "en": "E2E integration is the final implementation check. Component-level testing is insufficient."
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 実装\n- UI・API・認証・決済を含む全機能を実装してください\n- エラーハンドリングとセキュリティに注意してください\n- イテレーティブに小さく作ってください",
+      "skillIds": ["app-development", "error-handling"]
+    },
+    {
+      "id": "launch-measure",
+      "name": {
+        "ja": "リリース&計測",
+        "en": "Launch & Measure"
+      },
+      "description": {
+        "ja": "テスト→デプロイ→KPI計測を行い、ソフトローンチする。",
+        "en": "Test, deploy, set KPIs, and soft-launch."
+      },
+      "methodology": "Sean Ellis 'Hacking Growth'",
+      "methodologyUrl": "https://growthhackers.com/",
+      "methodologyReason": "Dropbox・LogMeInを急成長させたSean Ellisのグロースハック手法。データドリブンで改善サイクルを回す",
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "テスト・デプロイ・計測",
+          "prompt": "以下のアプリをリリースする準備をしてください。\n\n以下を実行してください（Sean Ellis 'Hacking Growth' 手法）：\n1. 全ページ・全機能の動作確認\n2. エッジケースのテスト\n3. 環境変数の整理（.env.example作成）\n4. ビルド確認（npm run build）\n5. Vercelデプロイ\n6. KPI設定（DAU/継続率/NPS）\n7. ソフトローンチ計画"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "全機能の動作確認をした",
+            "en": "All features tested"
+          },
+          "reason": {
+            "ja": "リリース前のQAは最低限の品質保証。壊れたプロダクトのローンチは信頼を失う",
+            "en": "Pre-launch QA is minimum quality assurance. Launching broken products destroys trust."
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "ビルドが通る",
+            "en": "Build succeeds"
+          },
+          "reason": {
+            "ja": "ビルド成功は型安全性の確認。ただしビルド通過≠動作保証（ランタイムエラーは検出できない）",
+            "en": "Build success confirms type safety. But build pass ≠ runtime guarantee."
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "デプロイした",
+            "en": "Deployed"
+          },
+          "reason": {
+            "ja": "Sean Ellis: ソフトローンチで限定公開 → フィードバック → 全公開の流れ",
+            "en": "Sean Ellis: Soft launch → feedback → full launch"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "KPIを設定した",
+            "en": "KPIs defined"
+          },
+          "reason": {
+            "ja": "Sean Ellis 'Hacking Growth': 計測なき改善は不可能。DAU/継続率/NPSで成功を定量化する",
+            "en": "Sean Ellis 'Hacking Growth': Can't improve without measuring. Quantify success with DAU/retention/NPS."
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: リリース&計測（Sean Ellis 'Hacking Growth'）\n- テスト・デプロイ・KPI設定を行ってください\n- ソフトローンチで限定公開→フィードバック→全公開の流れ",
+      "skillIds": ["app-development"]
+    }
+  ]
+}

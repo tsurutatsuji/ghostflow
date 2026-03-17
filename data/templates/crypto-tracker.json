@@ -1,0 +1,32 @@
+{
+  "id": "tpl-crypto-tracker",
+  "name": "仮想通貨トラッカー（トークン節約型）",
+  "description": "HTTP/Codeノードで価格取得・データ整形し、AIは分析のみ。トークン節約の実例テンプレート",
+  "category": "収益化",
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "価格取得（HTTP）",
+      "prompt": "{\"url\": \"https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,jpy&include_24hr_change=true\", \"method\": \"GET\"}",
+      "type": "http",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "n2",
+      "label": "データ整形（Code）",
+      "prompt": "const data = JSON.parse(`{{prev}}`);\nconst lines = Object.entries(data).map(([coin, info]) => {\n  const d = info;\n  return `${coin.toUpperCase()}: $${d.usd} (${d.usd_24h_change > 0 ? '+' : ''}${d.usd_24h_change?.toFixed(2)}%) / ¥${d.jpy}`;\n});\nreturn lines.join('\\n');",
+      "type": "code",
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "n3",
+      "label": "市場分析（AI）",
+      "prompt": "以下の仮想通貨の現在価格と24時間変動率を分析してください。\n\n{{prev}}\n\n以下を含めてください:\n- 市場全体のトレンド（上昇/下降/横ばい）\n- 注目すべき動きがあるコイン\n- 短期的な見通し（1行で）",
+      "type": "ai",
+      "x": 560,
+      "y": 0
+    }
+  ]
+}

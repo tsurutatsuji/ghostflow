@@ -1,0 +1,369 @@
+{
+  "id": "landing-page",
+  "name": {
+    "ja": "ランディングページ",
+    "en": "Landing Page"
+  },
+  "description": {
+    "ja": "コンバージョンを最大化するLPを作る",
+    "en": "Build a high-converting landing page"
+  },
+  "category": "web",
+  "techStack": "Next.js + Tailwind",
+  "icon": "layout",
+  "phases": [
+    {
+      "id": "research",
+      "name": {
+        "ja": "ニーズ調査",
+        "en": "Research"
+      },
+      "description": {
+        "ja": "ターゲットのニーズ（課題・欲求・ロマン・トレンド）を調査し、何を作るべきか見極める。",
+        "en": "Research target needs (pain points, desires, vision, trends) to determine what to build."
+      },
+      "status": "active",
+      "prompts": [
+        {
+          "description": "ターゲットのニーズを調査する",
+          "prompt": "以下のプロダクトのターゲットのニーズを調査してください。\n\n【プロダクト概要】：{説明}\n【想定ターゲット】：{ターゲット}\n\n以下の観点で調査してください：\n1. ターゲットが抱える課題・痛み（解決したい問題）\n2. ターゲットの欲求・願望（こうなりたい、こうしたい）\n3. 市場トレンド・タイミング（なぜ今なのか）\n4. 既存の解決策とその不満点\n5. 「お金を払ってでも欲しい」レベルのニーズはどれか\n6. 競合製品との差別化ポイント"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "ターゲットのニーズを洗い出した",
+            "en": "Listed target needs"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "既存の解決策を調査した",
+            "en": "Researched existing solutions"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "最も強いニーズを特定した",
+            "en": "Identified strongest need"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: ニーズ調査\n- ターゲットのニーズ（課題・欲求・ロマン・トレンド）を調査してください\n- 既存の解決策とその不満点も洗い出してください\n- 「お金を払ってでも欲しい」レベルかどうか見極めてください",
+      "skillIds": ["pain-research"]
+    },
+    {
+      "id": "requirements",
+      "name": {
+        "ja": "要件定義",
+        "en": "Requirements"
+      },
+      "description": {
+        "ja": "LPの目的、ターゲット、訴求ポイントを整理する。",
+        "en": "Define LP purpose, target audience, and key messages."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "LPの要件を整理してもらう",
+          "prompt": "以下のランディングページの要件を整理してください。\n\n【商品/サービス名】：{名前}\n【何を売るか】：{説明}\n【ターゲット】：{誰向けか}\n\n以下をまとめてください：\n1. ヘッドコピー案（3つ）\n2. セクション構成（ヒーロー→特徴→実績→CTA等）\n3. CTAボタンのテキスト案\n4. 必要な素材リスト"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "LPの目的が明確になった",
+            "en": "LP purpose is clear"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "ヘッドコピーを決めた",
+            "en": "Headline copy defined"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "セクション構成を決めた",
+            "en": "Section structure defined"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "CTAを決めた",
+            "en": "CTA defined"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 要件定義\n- LPの構成とコピーを提案してください\n- コンバージョンを意識した構成にしてください",
+      "skillIds": ["app-development"]
+    },
+    {
+      "id": "design",
+      "name": {
+        "ja": "設計",
+        "en": "Design"
+      },
+      "description": {
+        "ja": "ワイヤーフレームとカラースキームを決める。",
+        "en": "Create wireframes and color scheme."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "デザイン方針を決める",
+          "prompt": "以下のLPのデザイン方針を提案してください。\n\n【セクション構成】：（前フェーズのメモを貼る）\n\n以下を決めてください：\n1. カラースキーム（メイン色・アクセント色・背景色）\n2. フォントサイズの基準\n3. 各セクションのレイアウト概要"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "カラースキームを決めた",
+            "en": "Color scheme defined"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "レイアウトを決めた",
+            "en": "Layout defined"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 設計\n- ワイヤーフレームに沿ってデザイン方針を固めてください",
+      "skillIds": ["app-development", "workflow-design"]
+    },
+    {
+      "id": "demand-validation",
+      "name": {
+        "ja": "需要検証",
+        "en": "Demand Validation"
+      },
+      "description": {
+        "ja": "設計した内容に需要があるか検証する。失敗ならニーズ調査に戻る。",
+        "en": "Validate demand for the design. Loop back to pain research if failed."
+      },
+      "status": "locked",
+      "loopBackTo": "research",
+      "validationResult": "pending",
+      "prompts": [
+        {
+          "description": "需要を検証する",
+          "prompt": "以下の設計に需要があるか検証してください。\n\n【設計内容】：（前フェーズのメモを貼る）\n【ターゲット】：{ターゲット}\n\n以下の観点で判断してください：\n1. ターゲットはこの機能にお金を払うか？\n2. 競合と比べて明確な優位性があるか？\n3. MVP（最小限の製品）で価値を伝えられるか？\n4. 検証方法の提案（LP、SNS投稿、プロトタイプ等）\n\n最後に pass / fail の判定と理由を述べてください。"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "需要の有無を判定した",
+            "en": "Demand assessed"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "検証方法を実行した",
+            "en": "Validation method executed"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "pass/fail を決定した",
+            "en": "Pass/fail decided"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 需要検証\n- 設計した内容に実際の需要があるか検証してください\n- 競合優位性・MVP実現可能性を判断してください\n- 需要なし（fail）の場合はニーズ調査に戻ります",
+      "skillIds": ["demand-validation"]
+    },
+    {
+      "id": "ui",
+      "name": {
+        "ja": "UI作成",
+        "en": "UI"
+      },
+      "description": {
+        "ja": "各セクションのHTMLとCSSを実装する。",
+        "en": "Implement HTML and CSS for each section."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "セクションを実装する",
+          "prompt": "以下のセクションをTailwind CSSで実装してください。\n\n【セクション名】：{名前}\n【内容】：{テキスト・画像の配置}\n【デザイン】：{カラースキーム情報}\n\nレスポンシブ対応（モバイルファースト）でお願いします。"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "ヒーローセクションを作った",
+            "en": "Hero section created"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "特徴セクションを作った",
+            "en": "Features section created"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "CTAセクションを作った",
+            "en": "CTA section created"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "レスポンシブ対応した",
+            "en": "Responsive design done"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: UI作成\n- Tailwindで各セクションを実装してください\n- モバイルファーストで作ってください",
+      "skillIds": ["app-development"]
+    },
+    {
+      "id": "implementation",
+      "name": {
+        "ja": "実装",
+        "en": "Implementation"
+      },
+      "description": {
+        "ja": "フォーム送信、アニメーション、OGP設定など動的機能を追加する。",
+        "en": "Add forms, animations, and OGP settings."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "動的機能を追加する",
+          "prompt": "以下の機能を実装してください。\n\n1. お問い合わせフォーム（メール送信）\n2. スムーススクロール\n3. OGP画像の設定\n4. Google Analytics タグの設置"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "フォームが動く",
+            "en": "Form works"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "OGPを設定した",
+            "en": "OGP configured"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "アニメーションを追加した",
+            "en": "Animations added"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 実装\n- フォーム、OGP、アニメーション等を実装してください",
+      "skillIds": ["app-development", "error-handling"]
+    },
+    {
+      "id": "testing",
+      "name": {
+        "ja": "テスト",
+        "en": "Testing"
+      },
+      "description": {
+        "ja": "各ブラウザでの表示確認とPageSpeed最適化。",
+        "en": "Cross-browser testing and PageSpeed optimization."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "パフォーマンス最適化",
+          "prompt": "このLPのパフォーマンスを最適化してください。\n\n1. 画像の最適化（next/image使用）\n2. 不要なJSの削除\n3. Core Web Vitals の改善"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "モバイル表示を確認した",
+            "en": "Mobile view verified"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "PageSpeedスコア80以上",
+            "en": "PageSpeed score 80+"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "フォーム送信テストした",
+            "en": "Form submission tested"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: テスト\n- 表示確認とパフォーマンス最適化をしてください",
+      "skillIds": ["error-handling"]
+    },
+    {
+      "id": "deployment",
+      "name": {
+        "ja": "デプロイ",
+        "en": "Deployment"
+      },
+      "description": {
+        "ja": "Vercelにデプロイしてドメインを設定する。",
+        "en": "Deploy to Vercel and configure domain."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "デプロイする",
+          "prompt": "このLPをVercelにデプロイする準備をしてください。\n\n1. 環境変数の一覧を整理\n2. ビルドが通ること確認\n3. カスタムドメインの設定方法を教えて"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "ビルドが通る",
+            "en": "Build succeeds"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "Vercelにデプロイした",
+            "en": "Deployed to Vercel"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "ドメインを設定した",
+            "en": "Domain configured"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: デプロイ\n- デプロイの準備をしてください",
+      "skillIds": ["app-development"]
+    }
+  ]
+}

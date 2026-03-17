@@ -1,0 +1,369 @@
+{
+  "id": "ai-chatbot",
+  "name": {
+    "ja": "AIチャットボット",
+    "en": "AI Chatbot"
+  },
+  "description": {
+    "ja": "カスタムAIチャットボットを作って公開する",
+    "en": "Build and deploy a custom AI chatbot"
+  },
+  "category": "ai",
+  "techStack": "Next.js + Claude API + Tailwind",
+  "icon": "bot",
+  "phases": [
+    {
+      "id": "research",
+      "name": {
+        "ja": "ニーズ調査",
+        "en": "Research"
+      },
+      "description": {
+        "ja": "ターゲットのニーズ（課題・欲求・ロマン・トレンド）を調査し、何を作るべきか見極める。",
+        "en": "Research target needs (pain points, desires, vision, trends) to determine what to build."
+      },
+      "status": "active",
+      "prompts": [
+        {
+          "description": "ターゲットのニーズを調査する",
+          "prompt": "以下のプロダクトのターゲットのニーズを調査してください。\n\n【プロダクト概要】：{説明}\n【想定ターゲット】：{ターゲット}\n\n以下の観点で調査してください：\n1. ターゲットが抱える課題・痛み（解決したい問題）\n2. ターゲットの欲求・願望（こうなりたい、こうしたい）\n3. 市場トレンド・タイミング（なぜ今なのか）\n4. 既存の解決策とその不満点\n5. 「お金を払ってでも欲しい」レベルのニーズはどれか\n6. 競合製品との差別化ポイント"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "ターゲットのニーズを洗い出した",
+            "en": "Listed target needs"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "既存の解決策を調査した",
+            "en": "Researched existing solutions"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "最も強いニーズを特定した",
+            "en": "Identified strongest need"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: ニーズ調査\n- ターゲットのニーズ（課題・欲求・ロマン・トレンド）を調査してください\n- 既存の解決策とその不満点も洗い出してください\n- 「お金を払ってでも欲しい」レベルかどうか見極めてください",
+      "skillIds": ["pain-research"]
+    },
+    {
+      "id": "requirements",
+      "name": {
+        "ja": "要件定義",
+        "en": "Requirements"
+      },
+      "description": {
+        "ja": "チャットボットの用途、性格、回答範囲を決める。",
+        "en": "Define chatbot purpose, personality, and scope."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "チャットボットの要件を整理してもらう",
+          "prompt": "以下のAIチャットボットの要件を整理してください。\n\n【ボット名】：{名前}\n【用途】：{何のためのボットか}\n【ターゲットユーザー】：{誰が使うか}\n\n以下をまとめてください：\n1. ボットの性格・口調\n2. 回答できる範囲（ドメイン知識）\n3. 回答できないことの対処方法\n4. 必要なAPI（Claude API等）\n5. 会話履歴の保持方法"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "ボットの目的が明確になった",
+            "en": "Bot purpose is clear"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "性格・口調を決めた",
+            "en": "Personality defined"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "回答範囲を決めた",
+            "en": "Response scope defined"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "使うAPIを決めた",
+            "en": "APIs selected"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 要件定義\n- チャットボットの要件を整理してください\n- システムプロンプトの方針も決めてください",
+      "skillIds": ["app-development"]
+    },
+    {
+      "id": "design",
+      "name": {
+        "ja": "設計",
+        "en": "Design"
+      },
+      "description": {
+        "ja": "システムプロンプト、API設計、会話フローを設計する。",
+        "en": "Design system prompt, APIs, and conversation flow."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "システムプロンプトを設計する",
+          "prompt": "以下のチャットボットのシステムプロンプトを作成してください。\n\n【要件】：（前フェーズのメモを貼る）\n\n以下を含めてください：\n1. ボットの役割と性格\n2. 回答のルール（やること・やらないこと）\n3. 回答フォーマット\n4. エッジケースの対処方法"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "システムプロンプトを書いた",
+            "en": "System prompt written"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "API設計を決めた",
+            "en": "API design defined"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "会話フローを設計した",
+            "en": "Conversation flow designed"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 設計\n- システムプロンプトとAPI設計をしてください",
+      "skillIds": ["app-development", "workflow-design"]
+    },
+    {
+      "id": "demand-validation",
+      "name": {
+        "ja": "需要検証",
+        "en": "Demand Validation"
+      },
+      "description": {
+        "ja": "設計した内容に需要があるか検証する。失敗ならニーズ調査に戻る。",
+        "en": "Validate demand for the design. Loop back to pain research if failed."
+      },
+      "status": "locked",
+      "loopBackTo": "research",
+      "validationResult": "pending",
+      "prompts": [
+        {
+          "description": "需要を検証する",
+          "prompt": "以下の設計に需要があるか検証してください。\n\n【設計内容】：（前フェーズのメモを貼る）\n【ターゲット】：{ターゲット}\n\n以下の観点で判断してください：\n1. ターゲットはこの機能にお金を払うか？\n2. 競合と比べて明確な優位性があるか？\n3. MVP（最小限の製品）で価値を伝えられるか？\n4. 検証方法の提案（LP、SNS投稿、プロトタイプ等）\n\n最後に pass / fail の判定と理由を述べてください。"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "需要の有無を判定した",
+            "en": "Demand assessed"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "検証方法を実行した",
+            "en": "Validation method executed"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "pass/fail を決定した",
+            "en": "Pass/fail decided"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 需要検証\n- 設計した内容に実際の需要があるか検証してください\n- 競合優位性・MVP実現可能性を判断してください\n- 需要なし（fail）の場合はニーズ調査に戻ります",
+      "skillIds": ["demand-validation"]
+    },
+    {
+      "id": "ui",
+      "name": {
+        "ja": "UI作成",
+        "en": "UI"
+      },
+      "description": {
+        "ja": "チャットUIを作る。メッセージ表示、入力欄、送信ボタン。",
+        "en": "Build chat UI with message display, input, and send button."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "チャットUIを作る",
+          "prompt": "チャットボットのUIを作成してください。\n\n必要なコンポーネント：\n1. メッセージ一覧（ユーザーとボットの吹き出し）\n2. テキスト入力欄\n3. 送信ボタン\n4. ローディング表示\n5. エラー表示\n\nデザインはシンプルでモダンにしてください。"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "チャットUIを作った",
+            "en": "Chat UI created"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "ローディング表示を追加した",
+            "en": "Loading indicator added"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "レスポンシブ対応した",
+            "en": "Responsive design done"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: UI作成\n- チャットUIを作成してください\n- ストリーミング表示に対応してください",
+      "skillIds": ["app-development"]
+    },
+    {
+      "id": "implementation",
+      "name": {
+        "ja": "実装",
+        "en": "Implementation"
+      },
+      "description": {
+        "ja": "Claude API連携、ストリーミング、会話履歴の実装。",
+        "en": "Implement Claude API, streaming, and conversation history."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "API連携を実装する",
+          "prompt": "Claude APIとの連携を実装してください。\n\n要件：\n1. ストリーミングレスポンス（SSE）\n2. 会話履歴の保持（直近10件）\n3. システムプロンプトの設定\n4. エラーハンドリング（レート制限等）"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "API連携が動く",
+            "en": "API integration works"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "ストリーミング表示が動く",
+            "en": "Streaming display works"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "会話履歴が保持される",
+            "en": "Conversation history persists"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: 実装\n- Claude APIとのストリーミング連携を実装してください",
+      "skillIds": ["app-development", "error-handling"]
+    },
+    {
+      "id": "testing",
+      "name": {
+        "ja": "テスト",
+        "en": "Testing"
+      },
+      "description": {
+        "ja": "さまざまな質問パターンでテストする。",
+        "en": "Test with various question patterns."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "テストする",
+          "prompt": "以下のテストケースで動作確認してください。\n\n1. 通常の質問\n2. 回答範囲外の質問\n3. 長い入力\n4. 連続した質問（会話の流れ）\n5. エラー時の表示"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "通常の会話が動く",
+            "en": "Normal conversation works"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "エラー時の表示を確認した",
+            "en": "Error display verified"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "長い会話でも動く",
+            "en": "Long conversations work"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: テスト\n- さまざまなパターンでテストしてください",
+      "skillIds": ["error-handling"]
+    },
+    {
+      "id": "deployment",
+      "name": {
+        "ja": "デプロイ",
+        "en": "Deployment"
+      },
+      "description": {
+        "ja": "Vercelにデプロイして公開する。",
+        "en": "Deploy to Vercel."
+      },
+      "status": "locked",
+      "prompts": [
+        {
+          "description": "デプロイする",
+          "prompt": "このチャットボットをVercelにデプロイしてください。\n\n1. ANTHROPIC_API_KEY の環境変数設定\n2. ビルド確認\n3. レート制限の設定（abuse防止）"
+        }
+      ],
+      "checklist": [
+        {
+          "text": {
+            "ja": "ビルドが通る",
+            "en": "Build succeeds"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "APIキーを設定した",
+            "en": "API key configured"
+          },
+          "done": false
+        },
+        {
+          "text": {
+            "ja": "Vercelにデプロイした",
+            "en": "Deployed to Vercel"
+          },
+          "done": false
+        }
+      ],
+      "claudeMdSection": "## 現在のフェーズ: デプロイ\n- Vercelデプロイの準備をしてください",
+      "skillIds": ["app-development"]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "x-metrics-tracker",
+  "name": { "ja": "X投稿メトリクス分析", "en": "X Post Metrics Tracker" },
+  "description": { "ja": "X投稿の反応を測定・分析し、改善ポイントを記録する", "en": "Track and analyze X post metrics, record improvement points" },
+  "category": "marketing",
+  "nodes": [
+    {
+      "id": "fetch-metrics",
+      "label": "メトリクスを取得",
+      "type": "http",
+      "prompt": "GET http://localhost:3000/api/twitter?tweetId={{tweetId}}"
+    },
+    {
+      "id": "analyze",
+      "label": "反応を分析",
+      "type": "ai",
+      "prompt": "以下のX投稿のメトリクスを分析してください。\n\nメトリクスデータ:\n{{prev}}\n\n以下の観点で分析してください:\n1. エンゲージメント率（いいね+RT+リプ / インプレッション）\n2. 投稿タイプ（BIP/INFO/THOUGHT/QUESTION）の判定\n3. 成功要因 / 改善ポイント\n4. 次回の投稿へのアクション（具体的に1〜3つ）\n\n出力形式:\nENGAGEMENT_RATE: (数値%)\nTYPE: (投稿タイプ)\nSUCCESS_FACTORS: (成功要因)\nIMPROVEMENTS: (改善ポイント)\nACTIONS: (次回アクション)",
+      "skillIds": ["x-strategy"]
+    },
+    {
+      "id": "save-result",
+      "label": "結果を保存",
+      "type": "code",
+      "prompt": "const fs = require('fs');\nconst path = require('path');\nconst data = `{{prev}}`;\nconst date = new Date().toISOString().split('T')[0];\nconst dir = path.join(process.cwd(), 'data', 'x-metrics');\nif (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });\nconst file = path.join(dir, `${date}.json`);\nlet existing = [];\ntry { existing = JSON.parse(fs.readFileSync(file, 'utf-8')); } catch {}\nexisting.push({ timestamp: new Date().toISOString(), analysis: data });\nfs.writeFileSync(file, JSON.stringify(existing, null, 2));\nreturn `Saved to ${file}`;"
+    }
+  ],
+  "edges": [
+    { "from": "fetch-metrics", "to": "analyze" },
+    { "from": "analyze", "to": "save-result" }
+  ]
+}
